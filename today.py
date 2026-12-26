@@ -63,9 +63,7 @@ def graph_repos_stars(count_type, owner_affiliation, cursor=None):
                     node {
                         ... on Repository {
                             nameWithOwner
-                            stargazers {
-                                totalCount
-                            }
+                            stargazerCount
                         }
                     }
                 }
@@ -269,7 +267,7 @@ def force_close_file(data, cache_comment):
 def stars_counter(data):
     total_stars = 0
     for node in data:
-        total_stars += node['node']['stargazers']['totalCount']
+        total_stars += node['node']['stargazerCount']
     return total_stars
 
 
