@@ -16,7 +16,7 @@ QUERY_COUNT = {
     'graph_commits': 0,
     'loc_query': 0,
 }
-COL_WIDTH = 64
+COL_WIDTH = 66
 
 
 def daily_readme(birthday):
@@ -302,10 +302,11 @@ def svg_overwrite(filename, age_data, commit_data, star_data, repo_data, contrib
     find_and_replace(root, 'star_data', star_str)
     find_and_replace(root, 'star_data_dots', format_dots(star_dots_len))
 
-    # Commits + Followers line: ". Commits:" (10) + commit_dots + commit + " | Followers:" (13) + follower_dots + follower == COL_WIDTH
+    # Commits + Followers line: align "|" with Repos line
     commit_str = f"{commit_data:,}" if isinstance(commit_data, int) else str(commit_data)
     follower_str = f"{follower_data:,}" if isinstance(follower_data, int) else str(follower_data)
-    commit_dots_len = max(3, 25 - len(commit_str))
+    left_target = 8 + repo_dots_len + len(repo_str) + 15 + len(contrib_str) + 1
+    commit_dots_len = max(3, left_target - 10 - len(commit_str))
     follower_dots_len = max(2, COL_WIDTH - 23 - commit_dots_len - len(commit_str) - len(follower_str))
     find_and_replace(root, 'commit_data', commit_str)
     find_and_replace(root, 'commit_data_dots', format_dots(commit_dots_len))
